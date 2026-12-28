@@ -1,1 +1,402 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mennyire vagy vállalkozó típus?</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 640px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+      padding: 28px 24px;
+      transition: all 0.3s ease;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #38bdf8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.98rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Result Screen */
+    .result-card {
+      text-align: center;
+    }
+
+    .score-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--primary) 0%, #e2e8f0 0%);
+      position: relative;
+    }
+
+    .score-ring::before {
+      content: '';
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .score-value {
+      position: relative;
+      z-index: 1;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .result-title {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .result-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-align: left;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #15803d;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    @media (min-width: 520px) {
+      .container {
+        padding: 36px 32px;
+      }
+      .actions {
+        flex-direction: row;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Kezdőképernyő -->
+    <section id="start-screen">
+      <header>
+        <h1>Mennyire vagy vállalkozó típus?</h1>
+        <p class="subtitle">
+          10 gyors kérdés, amiből kiderül, mennyire áll közel hozzád a saját út, a kockázatvállalás és a vállalkozói gondolkodásmód.
+        </p>
+      </header>
+      <button class="btn btn-primary" onclick="startQuiz()">Kvíz indítása</button>
+    </section>
+
+    <!-- Kérdések -->
+    <section id="quiz-screen" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="question-counter">1 / 10</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-text" class="question-text"></div>
+      <div id="options-container" class="options"></div>
+    </section>
+
+    <!-- Eredmény -->
+    <section id="result-screen" class="hidden result-card">
+      <div class="score-ring" id="score-ring">
+        <span class="score-value" id="score-value">0%</span>
+      </div>
+      <div class="result-badge" id="result-badge">Eredmény</div>
+      <h2 class="result-title" id="result-title"></h2>
+      <p class="result-desc" id="result-desc"></p>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="copyResult()">Eredmény másolása</button>
+        <button class="btn btn-secondary" onclick="restartQuiz()">Újrakezdés</button>
+      </div>
+      <div id="toast" class="toast"></div>
+    </section>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSgaO63M55tnBKG0lI1lYFAF0DH4gsGDVmBs116MnYmW64lZsS6YuaabpE0HsHNyx9/exec";
+
+    const questions = [
+      {
+        q: "1. Ha hirtelen felszabadulna egy szabad délutánod, mivel töltenéd legszívesebben?",
+        options: [
+          { text: "Pihennék vagy megnéznék egy jó filmet, kell a kikapcsolódás.", score: 1 },
+          { text: "Elintézném az elmaradt házimunkát és ügyintézést.", score: 2 },
+          { text: "Utánaolvasnék egy új ötletnek vagy készségnek, ami érdekel.", score: 3 },
+          { text: "Kipróbálnék egy projektet vagy rendszert, amiből később bevétel is lehet.", score: 4 }
+        ]
+      },
+      {
+        q: "2. Hogyan viszonyulsz a bizonytalansághoz és a kockázathoz?",
+        options: [
+          { text: "Szeretem a fix, kiszámítható havi fizetést és a biztos hátteret.", score: 1 },
+          { text: "Csak akkor lépek, ha szinte 100%, hogy nem veszíthetek.", score: 2 },
+          { text: "Ha látom a számokat és van B-tervem, merek kisebbet kockáztatni.", score: 3 },
+          { text: "A kockázat a fejlődés része – tanulok belőle, ha nem jön össze elsőre.", score: 4 }
+        ]
+      },
+      {
+        q: "3. Mit teszel, ha egy feladatban elakadsz vagy valami nem működik?",
+        options: [
+          { text: "Megvárom, amíg valaki hozzáértő megmutatja a megoldást.", score: 1 },
+          { text: "Kicsit félreteszem, hátha később könnyebb lesz.", score: 2 },
+          { text: "Utánanézek Google-ön/YouTube-on, és addig próbálkozom, amíg sikerül.", score: 3 },
+          { text: "Megkeresem a leggyorsabb működő megoldást, és ha kell, újraépítem az egészet.", score: 4 }
+        ]
+      },
+      {
+        q: "4. Mi motivál jobban a munkában?",
+        options: [
+          { text: "A nyugalom és hogy délután 4-kor leteszem a lantot.", score: 1 },
+          { text: "A stabilitás és a jó csapatszellem.", score: 2 },
+          { text: "Az önállóság és hogy látom a saját munkám eredményét.", score: 3 },
+          { text: "A szabadság és hogy a bevételem csak a saját teljesítményemen múlik.", score: 4 }
+        ]
+      },
+      {
+        q: "5. Ha kapsz 200 000 Ft váratlan pénzt, mire fordítanád?",
+        options: [
+          { text: "Élményre, utazásra vagy valami régen vágyott dologra.", score: 1 },
+          { text: "Félretenném vésztartaléknak.", score: 2 },
+          { text: "Befektetném egy tanfolyamba vagy eszközbe, ami fejlődést hoz.", score: 3 },
+          { text: "Hirdetésre, tesztelésre vagy egy saját projekt elindítására fordítanám.", score: 4 }
+        ]
+      },
+      {
+        q: "6. Hogyan állsz az eladáshoz és ahhoz, hogy megmutasd a munkádat másoknak?",
+        options: [
+          { text: "Kellemetlennek érzem, ha bármit is 'rá kell sózni' másokra.", score: 1 },
+          { text: "Inkább a háttérben maradok, csinálja más a kommunikációt.", score: 2 },
+          { text: "Ha őszintén hiszek egy termékben, szívesen ajánlom.", score: 3 },
+          { text: "Az eladás értékteremtés: szeretek meggyőzni és rendszereket építeni rá.", score: 4 }
+        ]
+      },
+      {
+        q: "7. Mennyire könnyen hozol döntést kevés információ alapján?",
+        options: [
+          { text: "Nehezen, hajlamos vagyok sokáig halogatni.", score: 1 },
+          { text: "Mindig kikérem mások véleményét, mielőtt döntök.", score: 2 },
+          { text: "Átgondolom a tényeket, és határidőn belül döntök.", score: 3 },
+          { text: "Gyorsan döntök, elindulok, és menet közben finomítok.", score: 4 }
+        ]
+      },
+      {
+        q: "8. Hogyan kezeled a kritikát vagy az első kudarcot?",
+        options: [
+          { text: "Elveszi a kedvemet, ilyenkor könnyen feladom.", score: 1 },
+          { text: "Rosszul esik, de idővel túllépek rajta.", score: 2 },
+          { text: "Megvizsgálom, mi a jogos benne, és javítok rajta.", score: 3 },
+          { text: "Hasznos visszajelzésként kezelem – gyorsabban tanulok így.", score: 4 }
+        ]
+      },
+      {
+        q: "9. Szerinted mi a legfontosabb egy jó ötlet után?",
+        options: [
+          { text: "Hogy mindenki egyetértsen vele.", score: 1 },
+          { text: "Hogy addig csiszoljam, amíg teljesen tökéletes nem lesz.", score: 2 },
+          { text: "Hogy készítsek egy reális tervet és költségvetést.", score: 3 },
+          { text: "Hogy minél hamarabb teszteljem a piacon valódi emberek előtt.", score: 4 }
+        ]
+      },
+      {
+        q: "10. Hogyan képzeled el a munkádat 3 év múlva?",
+        options: [
+          { text: "Hasonló, biztos állásban, kiszámítható fizetéssel.", score: 1 },
+          { text: "Ugyanott vagy egy jobb helyen, magasabb pozícióban.", score: 2 },
+          { text: "Részben saját projektekkel, kiegészítő bevételi forrással.", score: 3 },
+          { text: "Teljesen önállóan, saját márkát vagy online rendszert építve.", score: 4 }
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    
 
