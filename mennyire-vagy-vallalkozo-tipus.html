@@ -398,5 +398,128 @@
     ];
 
     let currentQuestion = 0;
-    
+    let totalScore = 0;
+    let lastResultText = "";
 
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const questionCounter = document.getElementById('question-counter');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressFill = document.getElementById('progress-fill');
+
+    function startQuiz() {
+      currentQuestion = 0;
+      totalScore = 0;
+      startScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      questionText.textContent = q.q;
+      optionsContainer.innerHTML = '';
+
+      const percent = Math.round((currentQuestion / questions.length) * 100);
+      questionCounter.textContent = `${currentQuestion + 1} / ${questions.length}`;
+      progressPercent.textContent = `${percent}%`;
+      progressFill.style.width = `${percent}%`;
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(opt.score);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(score) {
+      totalScore += score;
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+
+      const minScore = questions.length * 1;
+      const maxScore = questions.length * 4;
+      const percentage = Math.round(((totalScore - minScore) / (maxScore - minScore)) * 100);
+
+      let badge = '';
+      let title = '';
+      let desc = '';
+      let color = '#2563eb';
+
+      if (percentage <= 35) {
+        badge = 'Biztonságra törekvő';
+        title = 'A stabilitás embere';
+        desc = 'Számodra a kiszámíthatóság, a nyugalom és a biztos háttér a legfontosabb. Ez egyáltalán nem baj – sok sikeres cég pont a hozzád hasonló megbízható szakemberekre épül. Ha valaha vállalkoznál, inkább biztos alapokra, mellékállásban és minimális kockázattal érdemes kezdeni.';
+        color = '#64748b';
+      } else if (percentage <= 60) {
+        badge = 'Óvatos tervező';
+        title = 'Mérlegelő építkező';
+        desc = 'Vannak benned vállalkozói csírák, de szereted előre látni a számokat és a biztonsági hálót. Kiválóan működhetsz egy főállás melletti mellékprojektben (pl. online szolgáltatás, affiliate, digitális termék), ahol lépésről lépésre tesztelhetsz anélkül, hogy mindent egy lapra tennél fel.';
+        color = '#0ea5e9';
+      } else if (percentage <= 82) {
+        badge = 'Erős potenciál';
+        title = 'Tudatos vállalkozó típus';
+        desc = 'Kiválóan ötvözöd a cselekvést és a józan ítélőképességet. Merek önállóan dönteni, tanulsz a hibákból, és nem riadsz meg attól, ha saját rendszert kell felépíteni. Már csak egy jól fókuszált tervre és kitartó tesztelésre van szükséged ahhoz, hogy valódi eredményeket érj el.';
+        color = '#2563eb';
+      } else {
+        badge = 'Született alapító';
+        title = 'Igazi vállalkozó szellem';
+        desc = 'Te nem vársz a tökéletes pillanatra – elindulsz, tesztelsz, és menet közben oldod meg a problémákat. A szabadság és az önállóság hajt. Arra figyelj, hogy ne forgácsold szét az energiádat túl sok párhuzamos ötletre: fókuszálj egy működő csatornára, és skálázd fel!';
+        color = '#16a34a';
+      }
+
+      const ring = document.getElementById('score-ring');
+      ring.style.background = `conic-gradient(${color} ${percentage}%, #e2e8f0 ${percentage}%)`;
+      document.getElementById('score-value').textContent = `${percentage}%`;
+      document.getElementById('result-badge').textContent = badge;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-desc').textContent = desc;
+      document.getElementById('toast').textContent = '';
+
+      lastResultText = `Mennyire vagy vállalkozó típus? Eredményem: ${percentage}% – ${title} (${badge}).`;
+
+      // Adatok elküldése Google Sheetsbe
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          percentage: percentage,
+          badge: badge,
+          title: title
+        })
+      }).catch(err => console.error("Hiba a küldés során:", err));
+    }
+
+    function copyResult() {
+      if (!navigator.clipboard) {
+        document.getElementById('toast').textContent = 'A böngésződ nem támogatja az automatikus másolást.';
+        return;
+      }
+      navigator.clipboard.writeText(lastResultText).then(() => {
+        document.getElementById('toast').textContent = 'Eredmény a vágólapra másolva!';
+      });
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+  </script>
+</body>
+</html>
