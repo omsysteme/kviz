@@ -13,14 +13,9 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --accent: #f59e0b;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -40,31 +35,45 @@
       border-radius: 20px;
       box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
       padding: 28px 24px;
-      transition: all 0.3s ease;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    header { text-align: center; margin-bottom: 20px; }
+    h1 { font-size: 1.65rem; line-height: 1.25; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.25;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
+    .benefit-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
       line-height: 1.5;
     }
 
-    .progress-wrap {
-      margin-bottom: 24px;
+    .input-group { margin-bottom: 14px; }
+    .input-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
     }
+    .text-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .text-input:focus { border-color: var(--primary); }
+    .error-msg { color: #dc2626; font-size: 0.85rem; margin-bottom: 12px; min-height: 18px; text-align: center; }
 
+    .progress-wrap { margin-bottom: 24px; }
     .progress-meta {
       display: flex;
       justify-content: space-between;
@@ -73,7 +82,6 @@
       margin-bottom: 8px;
       font-weight: 600;
     }
-
     .progress-bar {
       width: 100%;
       height: 8px;
@@ -81,7 +89,6 @@
       border-radius: 999px;
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
       width: 0%;
@@ -90,18 +97,8 @@
       transition: width 0.35s ease;
     }
 
-    .question-text {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-      line-height: 1.4;
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .question-text { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; line-height: 1.4; }
+    .options { display: flex; flex-direction: column; gap: 12px; }
 
     .option-btn {
       width: 100%;
@@ -117,22 +114,12 @@
       transition: all 0.2s ease;
       font-family: inherit;
     }
-
-    .option-btn:hover {
-      border-color: var(--primary);
-      background: #eff6ff;
-      transform: translateY(-1px);
-    }
-
-    .option-btn:active {
-      transform: scale(0.99);
-    }
+    .option-btn:hover { border-color: var(--primary); background: #eff6ff; transform: translateY(-1px); }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       padding: 13px 24px;
       border: none;
       border-radius: 12px;
@@ -142,36 +129,21 @@
       transition: all 0.2s ease;
       font-family: inherit;
     }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); width: 100%; }
+    .btn-secondary:hover { background: #cbd5e1; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      width: 100%;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-      width: 100%;
-    }
-
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Result Screen */
-    .result-card {
+    .privacy-note {
+      font-size: 0.78rem;
+      color: var(--muted);
       text-align: center;
+      margin-top: 12px;
     }
 
+    .hidden { display: none !important; }
+
+    .result-card { text-align: center; }
     .score-ring {
       width: 140px;
       height: 140px;
@@ -183,7 +155,6 @@
       background: conic-gradient(var(--primary) 0%, #e2e8f0 0%);
       position: relative;
     }
-
     .score-ring::before {
       content: '';
       position: absolute;
@@ -192,15 +163,7 @@
       border-radius: 50%;
       background: #fff;
     }
-
-    .score-value {
-      position: relative;
-      z-index: 1;
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
+    .score-value { position: relative; z-index: 1; font-size: 1.9rem; font-weight: 800; }
     .result-badge {
       display: inline-block;
       padding: 6px 14px;
@@ -211,13 +174,7 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
-
-    .result-title {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
+    .result-title { font-size: 1.5rem; margin-bottom: 12px; }
     .result-desc {
       color: var(--muted);
       font-size: 0.98rem;
@@ -229,50 +186,52 @@
       border-radius: 14px;
       border: 1px solid var(--border);
     }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .toast {
-      margin-top: 12px;
-      font-size: 0.88rem;
-      color: #15803d;
-      font-weight: 600;
-      min-height: 20px;
-    }
+    .actions { display: flex; flex-direction: column; gap: 10px; }
+    .toast { margin-top: 12px; font-size: 0.88rem; color: #15803d; font-weight: 600; min-height: 20px; }
 
     @media (min-width: 520px) {
-      .container {
-        padding: 36px 32px;
-      }
-      .actions {
-        flex-direction: row;
-      }
+      .container { padding: 36px 32px; }
+      .actions { flex-direction: row; }
     }
   </style>
 </head>
 <body>
 
   <main class="container">
-    <!-- Kezdőképernyő -->
+    <!-- Kezdőképernyő: Név és Email a kvíz indításának feltétele -->
     <section id="start-screen">
       <header>
         <h1>Mennyire vagy vállalkozó típus?</h1>
         <p class="subtitle">
-          10 gyors kérdés, amiből kiderül, mennyire áll közel hozzád a saját út, a kockázatvállalás és a vállalkozói gondolkodásmód.
+          Derítsd ki 2 perc alatt, hogy inkább a biztos háttér, a mellékprojekt vagy a saját vállalkozás építése áll-e közelebb hozzád.
         </p>
       </header>
-      <button class="btn btn-primary" onclick="startQuiz()">Kvíz indítása</button>
+
+      <div class="benefit-box">
+        Add meg a keresztnevedet és az e-mail címedet a kvíz elindításához, hogy a végén <strong>személyre szabott kiértékelést</strong> és az eredményedhez illő gyakorlati tippeket kapj!
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" for="firstname-input">Keresztneved</label>
+        <input type="text" id="firstname-input" class="text-input" placeholder="pl. Gábor" required>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" for="email-input">E-mail címed</label>
+        <input type="email" id="email-input" class="text-input" placeholder="pelda@email.hu" required>
+      </div>
+
+      <div id="start-error" class="error-msg"></div>
+
+      <button class="btn btn-primary" onclick="startQuiz()">Kvíz indítása →</button>
+      <p class="privacy-note">Adataidat bizalmasan kezeljük, nincs spam.</p>
     </section>
 
-    <!-- Kérdések -->
+    <!-- Kérdések (Életkor, Nem + 10 kvízkérdés) -->
     <section id="quiz-screen" class="hidden">
       <div class="progress-wrap">
         <div class="progress-meta">
-          <span id="question-counter">1 / 10</span>
+          <span id="question-counter">1 / 12</span>
           <span id="progress-percent">0%</span>
         </div>
         <div class="progress-bar">
@@ -303,9 +262,31 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSgaO63M55tnBKG0lI1lYFAF0DH4gsGDVmBs116MnYmW64lZsS6YuaabpE0HsHNyx9/exec";
+    const QUIZ_NAME = "Mennyire vagy vállalkozó típus?";
 
     const questions = [
       {
+        type: "age",
+        q: "Melyik korosztályba tartozol?",
+        options: [
+          { text: "20–30 év", value: "20-30" },
+          { text: "30–40 év", value: "30-40" },
+          { text: "40–50 év", value: "40-50" },
+          { text: "50–60 év", value: "50-60" },
+          { text: "60+ év", value: "60+" }
+        ]
+      },
+      {
+        type: "gender",
+        q: "Mi a nemed?",
+        options: [
+          { text: "Férfi", value: "Férfi" },
+          { text: "Nő", value: "Nő" },
+          { text: "Nem adom meg", value: "Nem adta meg" }
+        ]
+      },
+      {
+        type: "quiz",
         q: "1. Ha hirtelen felszabadulna egy szabad délutánod, mivel töltenéd legszívesebben?",
         options: [
           { text: "Pihennék vagy megnéznék egy jó filmet, kell a kikapcsolódás.", score: 1 },
@@ -315,6 +296,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "2. Hogyan viszonyulsz a bizonytalansághoz és a kockázathoz?",
         options: [
           { text: "Szeretem a fix, kiszámítható havi fizetést és a biztos hátteret.", score: 1 },
@@ -324,6 +306,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "3. Mit teszel, ha egy feladatban elakadsz vagy valami nem működik?",
         options: [
           { text: "Megvárom, amíg valaki hozzáértő megmutatja a megoldást.", score: 1 },
@@ -333,6 +316,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "4. Mi motivál jobban a munkában?",
         options: [
           { text: "A nyugalom és hogy délután 4-kor leteszem a lantot.", score: 1 },
@@ -342,6 +326,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "5. Ha kapsz 200 000 Ft váratlan pénzt, mire fordítanád?",
         options: [
           { text: "Élményre, utazásra vagy valami régen vágyott dologra.", score: 1 },
@@ -351,6 +336,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "6. Hogyan állsz az eladáshoz és ahhoz, hogy megmutasd a munkádat másoknak?",
         options: [
           { text: "Kellemetlennek érzem, ha bármit is 'rá kell sózni' másokra.", score: 1 },
@@ -360,6 +346,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "7. Mennyire könnyen hozol döntést kevés információ alapján?",
         options: [
           { text: "Nehezen, hajlamos vagyok sokáig halogatni.", score: 1 },
@@ -369,6 +356,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "8. Hogyan kezeled a kritikát vagy az első kudarcot?",
         options: [
           { text: "Elveszi a kedvemet, ilyenkor könnyen feladom.", score: 1 },
@@ -378,6 +366,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "9. Szerinted mi a legfontosabb egy jó ötlet után?",
         options: [
           { text: "Hogy mindenki egyetértsen vele.", score: 1 },
@@ -387,6 +376,7 @@
         ]
       },
       {
+        type: "quiz",
         q: "10. Hogyan képzeled el a munkádat 3 év múlva?",
         options: [
           { text: "Hasonló, biztos állásban, kiszámítható fizetéssel.", score: 1 },
@@ -397,6 +387,7 @@
       }
     ];
 
+    let userData = { keresztnev: "", email: "", eletkor: "", neme: "" };
     let currentQuestion = 0;
     let totalScore = 0;
     let lastResultText = "";
@@ -411,8 +402,24 @@
     const progressFill = document.getElementById('progress-fill');
 
     function startQuiz() {
+      const firstName = document.getElementById('firstname-input').value.trim();
+      const email = document.getElementById('email-input').value.trim();
+      const errEl = document.getElementById('start-error');
+
+      if (!firstName) {
+        errEl.textContent = 'Kérjük, add meg a keresztnevedet!';
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = 'Kérjük, adj meg egy érvényes e-mail címet!';
+        return;
+      }
+
+      errEl.textContent = '';
+      userData = { keresztnev: firstName, email: email, eletkor: "", neme: "" };
       currentQuestion = 0;
       totalScore = 0;
+
       startScreen.classList.add('hidden');
       resultScreen.classList.add('hidden');
       quizScreen.classList.remove('hidden');
@@ -433,15 +440,21 @@
         const btn = document.createElement('button');
         btn.className = 'option-btn';
         btn.textContent = opt.text;
-        btn.onclick = () => selectOption(opt.score);
+        btn.onclick = () => selectOption(q.type, opt);
         optionsContainer.appendChild(btn);
       });
     }
 
-    function selectOption(score) {
-      totalScore += score;
-      currentQuestion++;
+    function selectOption(type, opt) {
+      if (type === "age") {
+        userData.eletkor = opt.value;
+      } else if (type === "gender") {
+        userData.neme = opt.value;
+      } else {
+        totalScore += opt.score;
+      }
 
+      currentQuestion++;
       if (currentQuestion < questions.length) {
         renderQuestion();
       } else {
@@ -453,8 +466,9 @@
       quizScreen.classList.add('hidden');
       resultScreen.classList.remove('hidden');
 
-      const minScore = questions.length * 1;
-      const maxScore = questions.length * 4;
+      const quizCount = questions.filter(q => q.type === "quiz").length;
+      const minScore = quizCount * 1;
+      const maxScore = quizCount * 4;
       const percentage = Math.round(((totalScore - minScore) / (maxScore - minScore)) * 100);
 
       let badge = '';
@@ -465,22 +479,22 @@
       if (percentage <= 35) {
         badge = 'Biztonságra törekvő';
         title = 'A stabilitás embere';
-        desc = 'Számodra a kiszámíthatóság, a nyugalom és a biztos háttér a legfontosabb. Ez egyáltalán nem baj – sok sikeres cég pont a hozzád hasonló megbízható szakemberekre épül. Ha valaha vállalkoznál, inkább biztos alapokra, mellékállásban és minimális kockázattal érdemes kezdeni.';
+        desc = `Kedves ${userData.keresztnev}! Számodra a kiszámíthatóság, a nyugalom és a biztos háttér a legfontosabb. Ez egyáltalán nem baj – sok sikeres cég pont a hozzád hasonló megbízható szakemberekre épül. Ha valaha vállalkoznál, inkább biztos alapokra, mellékállásban és minimális kockázattal érdemes kezdeni.`;
         color = '#64748b';
       } else if (percentage <= 60) {
         badge = 'Óvatos tervező';
         title = 'Mérlegelő építkező';
-        desc = 'Vannak benned vállalkozói csírák, de szereted előre látni a számokat és a biztonsági hálót. Kiválóan működhetsz egy főállás melletti mellékprojektben (pl. online szolgáltatás, affiliate, digitális termék), ahol lépésről lépésre tesztelhetsz anélkül, hogy mindent egy lapra tennél fel.';
+        desc = `Kedves ${userData.keresztnev}! Vannak benned vállalkozói csírák, de szereted előre látni a számokat és a biztonsági hálót. Kiválóan működhetsz egy főállás melletti mellékprojektben (pl. online szolgáltatás, affiliate, digitális termék), ahol lépésről lépésre tesztelhetsz anélkül, hogy mindent egy lapra tennél fel.`;
         color = '#0ea5e9';
       } else if (percentage <= 82) {
         badge = 'Erős potenciál';
         title = 'Tudatos vállalkozó típus';
-        desc = 'Kiválóan ötvözöd a cselekvést és a józan ítélőképességet. Merek önállóan dönteni, tanulsz a hibákból, és nem riadsz meg attól, ha saját rendszert kell felépíteni. Már csak egy jól fókuszált tervre és kitartó tesztelésre van szükséged ahhoz, hogy valódi eredményeket érj el.';
+        desc = `Kedves ${userData.keresztnev}! Kiválóan ötvözöd a cselekvést és a józan ítélőképességet. Mersz önállóan dönteni, tanulsz a hibákból, és nem riadsz meg attól, ha saját rendszert kell felépíteni. Már csak egy jól fókuszált tervre és kitartó tesztelésre van szükséged ahhoz, hogy valódi eredményeket érj el.`;
         color = '#2563eb';
       } else {
         badge = 'Született alapító';
         title = 'Igazi vállalkozó szellem';
-        desc = 'Te nem vársz a tökéletes pillanatra – elindulsz, tesztelsz, és menet közben oldod meg a problémákat. A szabadság és az önállóság hajt. Arra figyelj, hogy ne forgácsold szét az energiádat túl sok párhuzamos ötletre: fókuszálj egy működő csatornára, és skálázd fel!';
+        desc = `Kedves ${userData.keresztnev}! Te nem vársz a tökéletes pillanatra – elindulsz, tesztelsz, és menet közben oldod meg a problémákat. A szabadság és az önállóság hajt. Arra figyelj, hogy ne forgácsold szét az energiádat túl sok párhuzamos ötletre: fókuszálj egy működő csatornára, és skálázd fel!`;
         color = '#16a34a';
       }
 
@@ -492,17 +506,19 @@
       document.getElementById('result-desc').textContent = desc;
       document.getElementById('toast').textContent = '';
 
-      lastResultText = `Mennyire vagy vállalkozó típus? Eredményem: ${percentage}% – ${title} (${badge}).`;
+      lastResultText = `${QUIZ_NAME} – Eredményem: ${percentage}% – ${title} (${badge}).`;
 
-      // Adatok elküldése Google Sheetsbe
       fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          percentage: percentage,
-          badge: badge,
-          title: title
+          keresztnev: userData.keresztnev,
+          email: userData.email,
+          eletkor: userData.eletkor,
+          neme: userData.neme,
+          kvizNev: QUIZ_NAME,
+          eredmeny: `${percentage}% - ${title} (${badge})`
         })
       }).catch(err => console.error("Hiba a küldés során:", err));
     }
@@ -518,7 +534,8 @@
     }
 
     function restartQuiz() {
-      startQuiz();
+      resultScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
     }
   </script>
 </body>
